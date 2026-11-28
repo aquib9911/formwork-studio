@@ -62,7 +62,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dots{display:grid;grid-template-columns:repeat(2,4px);gap:3px;transition:transform .6s var(--ease)}
 .dots i{width:4px;height:4px;border-radius:50%;background:var(--ink)}
 .nav-btn:hover .dots,.nav.open .dots{transform:rotate(45deg)}
-.nav-body{position:absolute;top:64px;left:0;width:var(--menu-w);padding:22px 24px 24px}
+.nav-body{position:absolute;top:64px;left:0;width:var(--menu-w);padding:22px 24px 24px;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.nav-body::-webkit-scrollbar{display:none}
 .menu-links{display:flex;flex-direction:column}
 .menu-links a{position:relative;display:flex;align-items:center;font-size:clamp(44px,6.6vw,62px);color:#e4e4dc;padding:6px 0 8px;transition:color .45s var(--ease)}
 .menu-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#ececE3;transform-origin:left;transform:scaleX(var(--line,1))}
@@ -71,6 +72,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu-links .thumb img{transform:scale(1.45);transition:transform 1s var(--ease)}
 .menu-links a:hover .thumb,.menu-links a:focus-visible .thumb{width:1.38em;margin-right:.28em}
 .menu-links a:hover .thumb img,.menu-links a:focus-visible .thumb img{transform:scale(1)}
+/* touch screens have no hover: show the links and thumbnails as active, so taps navigate first time */
+@media (hover:none){
+  .menu-links a{color:var(--ink)}
+  .menu-links .thumb{width:1.38em;margin-right:.28em}
+  .menu-links .thumb img{transform:none}
+  .nav .menu-sub a{color:var(--grey)}
+}
 .menu-sub{display:flex;flex-direction:column;gap:4px;margin:30px 0 34px}
 .menu-sub a{font-size:20px;color:#bdbdaf;transition:color .3s;width:max-content}
 .menu-sub a:hover{color:var(--ink)}
@@ -118,6 +126,7 @@ a.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-g
 @media (max-width: 720px){
   :root{--gap:10px}
   .nav{top:16px}
+  .nav-body{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
   .menu-social{grid-template-columns:1fr}
   .lang{display:none}
   .tags span{font-size:9px;padding:3px 5px}
@@ -157,7 +166,7 @@ a.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-g
       </button>
     </div>
   </div>
-  <div class="nav-body" id="navBody" aria-hidden="true">
+  <div class="nav-body" id="navBody" aria-hidden="true" data-lenis-prevent>
     <nav class="menu-links display">
       <a href="index.html#services"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m1/300/220" alt=""></span>Services</a>
       <a href="work.html" aria-current="page"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m2/300/220" alt=""></span>Work</a>

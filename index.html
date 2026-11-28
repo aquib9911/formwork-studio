@@ -77,7 +77,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dots i{width:4px;height:4px;border-radius:50%;background:var(--ink)}
 .nav-btn:hover .dots{transform:rotate(45deg)}
 .nav.open .dots{transform:rotate(45deg)}
-.nav-body{position:absolute;top:64px;left:0;width:var(--menu-w);padding:22px 24px 24px}
+.nav-body{position:absolute;top:64px;left:0;width:var(--menu-w);padding:22px 24px 24px;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.nav-body::-webkit-scrollbar{display:none}
 .menu-links{display:flex;flex-direction:column}
 .menu-links a{position:relative;display:flex;align-items:center;font-size:clamp(44px,6.6vw,62px);color:#e4e4dc;padding:6px 0 8px;transition:color .45s var(--ease)}
 .menu-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#ececE3;transform-origin:left;transform:scaleX(var(--line,1))}
@@ -87,6 +88,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu-links .thumb img{transform:scale(1.45);transition:transform 1s var(--ease)}
 .menu-links a:hover .thumb,.menu-links a:focus-visible .thumb{width:1.38em;margin-right:.28em}
 .menu-links a:hover .thumb img,.menu-links a:focus-visible .thumb img{transform:scale(1)}
+/* touch screens have no hover: show the links and thumbnails as active, so taps navigate first time */
+@media (hover:none){
+  .menu-links a{color:var(--ink)}
+  .menu-links .thumb{width:1.38em;margin-right:.28em}
+  .menu-links .thumb img{transform:none}
+  .nav .menu-sub a{color:var(--grey)}
+}
 .menu-sub{display:flex;flex-direction:column;gap:4px;margin:30px 0 34px}
 .menu-sub a{font-size:20px;color:#bdbdaf;transition:color .3s;width:max-content}
 .menu-sub a:hover{color:var(--ink)}
@@ -98,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- hero ---------- */
 .hero-wrap{position:relative}
-.hero{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;z-index:0;background:var(--hero)}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:640px;overflow:hidden;z-index:0;background:var(--hero)}
 .hero-bg{position:absolute;inset:-10% -30%;background:linear-gradient(115deg,transparent 0 16%,rgba(255,255,250,.6) 16% 27%,transparent 27% 47%,rgba(255,255,250,.55) 47% 55%,transparent 55% 72%,rgba(255,255,250,.5) 72% 86%,transparent 86%);animation:drift 22s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(12%)}}
 .tiles{position:absolute;inset:0}
@@ -120,7 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- work ---------- */
 .work-wrap{position:relative;z-index:1;background:var(--dark);margin-top:calc(var(--round) * -1);padding:var(--round) 0}
-.work-stage{position:relative;height:100vh;overflow:hidden;color:var(--cream)}
+.work-stage{position:relative;height:100vh;height:100svh;overflow:hidden;color:var(--cream)}
 .work-title{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(56px,6vw,96px);pointer-events:none;text-align:center;padding:0 16px}
 .work-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:6vw;will-change:transform}
 .work-slot{flex:none;width:clamp(260px,25vw,410px);aspect-ratio:.92}
@@ -165,7 +173,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .split .btn{margin-top:36px}
 
 /* ---------- clients ---------- */
-.clients{position:relative;z-index:2;background:var(--cream);padding:40px 0 170px;border-radius:0 0 var(--round) var(--round)}
+.clients{position:relative;z-index:2;background:var(--cream);padding:40px 0 170px;border-radius:0 0 var(--round) var(--round);overflow:hidden}
 .clients h2{font-size:clamp(40px,4.4vw,66px);text-align:center;padding:0 24px}
 .marquee{margin-top:64px;overflow:hidden;padding:10px 0}
 .marquee-track{display:flex;width:max-content;animation:marq 42s linear infinite}
@@ -224,7 +232,14 @@ main{position:relative;z-index:1}
 }
 @media (max-width: 560px){
   .nav{top:16px}
+  .nav-body{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
   .hero-title{font-size:17vw}
+  /* phone: keep the tiles in the corners, clear of the title and subtitle */
+  .tile:nth-child(1){--x:5%!important;--y:12%!important}
+  .tile:nth-child(2){--x:64%!important;--y:76%!important}
+  .tile:nth-child(3){--x:66%!important;--y:10%!important}
+  .tile:nth-child(5){--x:7%!important;--y:73%!important}
+  .clients{padding-bottom:110px}
 }
 .reduce .hero-bg,.reduce .marquee-track{animation:none}
 .reduce .work-stage{height:auto;padding:120px 0 80px}
@@ -265,7 +280,7 @@ main{position:relative;z-index:1}
       </button>
     </div>
   </div>
-  <div class="nav-body" id="navBody" aria-hidden="true">
+  <div class="nav-body" id="navBody" aria-hidden="true" data-lenis-prevent>
     <nav class="menu-links display">
       <a href="#services" data-scroll data-close><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m1/300/220" alt=""></span>Services</a>
       <a href="work.html"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m2/300/220" alt=""></span>Work</a>
@@ -553,6 +568,8 @@ main{position:relative;z-index:1}
 
   gsap.registerPlugin(ScrollTrigger);
   gsap.config({ force3D: true });
+  // phones resize the viewport as the address bar shows/hides: don't re-measure pins mid-scroll
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ---------- smooth scroll ---------- */
   lenis = new Lenis({ lerp: 0.07, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
