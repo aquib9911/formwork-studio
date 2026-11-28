@@ -114,7 +114,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tile-in{width:100%;height:100%;border-radius:8px;overflow:hidden;background:#dcdccd;box-shadow:0 24px 40px -24px rgba(10,17,5,.35);will-change:transform}
 .tile-in img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .tile:hover .tile-in img{transform:scale(1.1)}
-.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 16px}
+.hero-dim{position:absolute;inset:0;z-index:1;background:rgba(10,17,5,.28);opacity:0;pointer-events:none}
+.hero-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 16px}
 .hero-title{font-size:clamp(64px,10.4vw,170px);letter-spacing:-.045em;line-height:.92}
 .hero-sub{font-size:clamp(20px,1.8vw,28px);margin-top:28px}
 
@@ -214,9 +215,14 @@ main{position:relative;z-index:1}
   :root{--round:20px}
   .intro{padding:110px 20px 140px}
   .intro-body{margin-top:48px}
-  .method{padding:110px 16px 100px}
+  .method{padding:110px 16px 100px;overflow-x:clip}
   .method-row{grid-template-columns:1fr;gap:16px;margin-top:64px}
-  .m-card{aspect-ratio:auto;min-height:420px;padding:28px}
+  /* cards stick and stack on top of each other while scrolling, each one 32px lower */
+  .m-card{aspect-ratio:auto;min-height:440px;padding:28px;position:sticky;top:96px;transform-origin:50% 0;margin-bottom:64px}
+  .m-card:nth-child(1){z-index:1}
+  .m-card:nth-child(2){top:128px;z-index:2;margin-bottom:32px}
+  .m-card:nth-child(3){top:160px;z-index:3;margin-bottom:0}
+  .m-card svg{width:52%;max-width:260px}
   .split-in{grid-template-columns:1fr;gap:48px}
   .cta{grid-template-columns:1fr}
   .cta-img{min-height:300px}
@@ -225,21 +231,32 @@ main{position:relative;z-index:1}
   .foot>div:first-child{grid-column:1/-1}
   .copy{padding:0 8px;flex-direction:column;gap:6px}
   .work-slot{width:68vw}
-  .menu-social{grid-template-columns:1fr}
   .tile.hide-sm{display:none}
   .tile{width:calc(var(--w) * 2.4)}
-  .lang{display:none}
+  .social{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;margin-top:24px}
+  .social a{justify-content:space-between}
 }
 @media (max-width: 560px){
   .nav{top:16px}
-  .nav-body{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
-  .hero-title{font-size:17vw}
-  /* phone: keep the tiles in the corners, clear of the title and subtitle */
-  .tile:nth-child(1){--x:5%!important;--y:12%!important}
-  .tile:nth-child(2){--x:64%!important;--y:76%!important}
-  .tile:nth-child(3){--x:66%!important;--y:10%!important}
-  .tile:nth-child(5){--x:7%!important;--y:73%!important}
+  .nav-body{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);padding:18px 20px 20px}
+  .menu-social a{justify-content:center;padding:14px 8px}
+  .menu-social a span{display:none}
+  .hero-title{font-size:22.5vw;line-height:.88}
+  .hero-sub{font-size:19px;margin-top:22px}
+  /* phone hero: bigger tiles that bleed off both edges, framing the title */
+  .tile{width:var(--mw)!important;left:var(--mx)!important;top:var(--my)!important}
+  .tile.hide-sm{display:block}
+  .tile:nth-child(1){--mx:-12%;--my:2%;--mw:26vw}
+  .tile:nth-child(2){--mx:-5%;--my:22%;--mw:28vw}
+  .tile:nth-child(3){--mx:79%;--my:10%;--mw:35vw}
+  .tile:nth-child(4){--mx:93%;--my:44%;--mw:26vw}
+  .tile:nth-child(5){--mx:-17%;--my:68%;--mw:36vw}
+  .tile:nth-child(6){--mx:60%;--my:77%;--mw:31vw}
+  .tile:nth-child(7){display:none}
+  .intro{padding:96px 20px 120px}
+  .intro h2{font-size:44px}
   .clients{padding-bottom:110px}
+  .logo-card{width:43vw;margin:0 8px}
 }
 .reduce .hero-bg,.reduce .marquee-track{animation:none}
 .reduce .work-stage{height:auto;padding:120px 0 80px}
@@ -311,6 +328,7 @@ main{position:relative;z-index:1}
         <figure class="tile hide-sm" data-depth="0.6" style="--x:73.5%;--y:76%;--w:10.4vw;--a:.98"><div class="tile-in"><img decoding="async" src="https://picsum.photos/seed/fw-city/440/440" alt=""></div></figure>
         <figure class="tile hide-sm" data-depth="1.3" style="--x:44%;--y:83%;--w:7vw;--a:1.2"><div class="tile-in"><img decoding="async" src="https://picsum.photos/seed/fw-desk/420/350" alt=""></div></figure>
       </div>
+      <div class="hero-dim" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1 class="display hero-title" id="heroTitle">Made for<br>real people</h1>
         <p class="serif hero-sub" id="heroSub">Digital customer experiences. Designed, built, cared for.</p>
@@ -758,8 +776,21 @@ main{position:relative;z-index:1}
     });
   });
   mm.add('(max-width: 900px)', () => {
-    $$('.m-card').forEach(c => gsap.from(c, { y: 80, rotation: gsap.utils.random(-4, 4), duration: 1.1, ease: 'expo.out',
-      scrollTrigger: { trigger: c, start: 'top 90%' } }));
+    // stacking cards: each card slides in with a slight tilt that straightens as it docks,
+    // and the card underneath shrinks back a little as the next one covers it
+    const mCards = $$('.m-card'), tilt = [0, 3, -3];
+    mCards.forEach((c, i) => {
+      if (i > 0) gsap.fromTo(c, { rotation: tilt[i] }, { rotation: 0, ease: 'none',
+        scrollTrigger: { trigger: c, start: 'top bottom', end: () => 'top ' + (parseFloat(getComputedStyle(c).top) + 40), scrub: .6, invalidateOnRefresh: true } });
+      const next = mCards[i + 1];
+      if (next) gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .92, filter: 'brightness(.9)', ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top bottom', end: () => 'top ' + parseFloat(getComputedStyle(next).top), scrub: .6, invalidateOnRefresh: true } });
+    });
+  });
+  mm.add('(max-width: 560px)', () => {
+    // hero dims as the intro card slides over it
+    gsap.to('.hero-dim', { opacity: 1, ease: 'none',
+      scrollTrigger: { trigger: '.hero-wrap', start: 'top top', end: () => '+=' + innerHeight * .8, scrub: .6 } });
   });
   $$('.m-card').forEach(card => {
     const paths = $$('.draw', card);
