@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Formwork Studio</title>
+<meta name="description" content="Cases and projects by Formwork Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter+Tight:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1105; --cream:#fdfdf7; --paper:#f3f3ec; --sand:#efefe5;
+  --muted:#b4b4a6; --grey:#5b5e55; --dark:#0a1109;
+  --green:#66c975; --pink:#f99bf7; --orange:#ef7631;
+  --f-display:'Archivo','Arial Narrow',sans-serif;
+  --f-serif:'Newsreader',Georgia,serif;
+  --f-body:'Inter Tight',system-ui,sans-serif;
+  --menu-w:min(760px, calc(100vw - 32px));
+  --ease:cubic-bezier(.7,0,.2,1);
+  --gap:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.display{font-family:var(--f-display);font-weight:700;font-variation-settings:"wdth" 64;letter-spacing:-.035em;line-height:.96}
+.serif{font-family:var(--f-serif);font-weight:300;letter-spacing:-.035em;font-variation-settings:"opsz" 72}
+.label{font-family:var(--f-display);font-weight:700;font-variation-settings:"wdth" 70;text-transform:uppercase;font-size:13px;letter-spacing:.01em}
+.wordmark{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 80;letter-spacing:-.04em;font-size:28px;display:inline-flex;align-items:center;gap:6px;line-height:1}
+.wordmark svg{height:.7em;width:auto}
+
+/* ---------- loader + page curtain ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--dark);color:var(--cream);display:grid;place-items:center;will-change:transform}
+.loader-line{display:flex;align-items:baseline;gap:.28em;font-size:clamp(26px,2.6vw,40px)}
+.loader .m{display:inline-block;overflow:hidden;padding:.1em 0 .14em;margin:-.1em 0 -.14em}
+.loader .m>span{display:inline-block}
+.loader-logo{color:var(--green);font-size:1.08em}
+.loader-logo svg{fill:currentColor}
+.reduce .loader{display:none}
+.curtain{position:fixed;inset:0;z-index:300;background:var(--dark);border-radius:48px 48px 0 0;transform:translateY(100%)}
+
+/* ---------- nav / morphing menu (same as home) ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(80,86,70,.42);opacity:0;visibility:hidden}
+.nav{position:fixed;top:24px;left:50%;translate:-50% 0;z-index:80;background:#fffff9;border-radius:10px;overflow:hidden;height:64px;box-shadow:0 2px 18px rgba(10,17,5,.08);will-change:width,height}
+.nav-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:4px;height:64px;padding:8px}
+.nav-logo{position:relative;display:flex;align-items:center;height:48px;padding:0 16px;min-width:72px}
+.nav-logo .logo-mark{height:20px;width:auto}
+.nav-logo .logo-word{position:absolute;left:14px;top:50%;translate:0 -50%;font-size:24px;opacity:0;white-space:nowrap;pointer-events:none}
+.nav-right{position:relative;display:flex;align-items:center}
+.lang{position:absolute;right:calc(100% + 18px);display:flex;gap:10px;opacity:0;white-space:nowrap}
+.lang span{color:var(--muted)}
+.nav-btn{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:6px;background:var(--sand);transition:background .3s}
+.nav-btn:hover{background:#e6e6d9}
+.roll{display:inline-block;height:1.15em;overflow:hidden;line-height:1.15}
+.roll-in{display:flex;flex-direction:column}
+.dots{display:grid;grid-template-columns:repeat(2,4px);gap:3px;transition:transform .6s var(--ease)}
+.dots i{width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.nav-btn:hover .dots,.nav.open .dots{transform:rotate(45deg)}
+.nav-body{position:absolute;top:64px;left:0;width:var(--menu-w);padding:22px 24px 24px}
+.menu-links{display:flex;flex-direction:column}
+.menu-links a{position:relative;display:flex;align-items:center;font-size:clamp(44px,6.6vw,62px);color:#e4e4dc;padding:6px 0 8px;transition:color .45s var(--ease)}
+.menu-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#ececE3;transform-origin:left;transform:scaleX(var(--line,1))}
+.menu-links a:hover,.menu-links a:focus-visible,.menu-links a[aria-current]{color:var(--ink);outline:none}
+.menu-links .thumb{flex:none;width:0;height:1em;margin-right:0;border-radius:.09em;overflow:hidden;transition:width .7s var(--ease),margin-right .7s var(--ease)}
+.menu-links .thumb img{transform:scale(1.45);transition:transform 1s var(--ease)}
+.menu-links a:hover .thumb,.menu-links a:focus-visible .thumb{width:1.38em;margin-right:.28em}
+.menu-links a:hover .thumb img,.menu-links a:focus-visible .thumb img{transform:scale(1)}
+.menu-sub{display:flex;flex-direction:column;gap:4px;margin:30px 0 34px}
+.menu-sub a{font-size:20px;color:#bdbdaf;transition:color .3s;width:max-content}
+.menu-sub a:hover{color:var(--ink)}
+.menu-social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.menu-social a{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--cream);padding:12px 14px;border-radius:6px;transition:background .3s}
+.menu-social a:hover{background:#26301f}
+.menu-social a span{transition:transform .5s var(--ease)}
+.menu-social a:hover span{transform:rotate(45deg)}
+
+/* ---------- infinite work grid ---------- */
+.grid{position:fixed;inset:0;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:var(--gap);padding:0 var(--gap);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.grid.dragging{cursor:grabbing}
+.grid.dragging .card{pointer-events:none}
+.col{position:relative;height:100%}
+.case{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.case-in{width:100%;aspect-ratio:.687;will-change:transform,opacity}
+.card{position:relative;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#1b241a;isolation:isolate}
+.card .ph{position:absolute;inset:0;overflow:hidden}
+.card .ph img{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.07)}
+a.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.1) 0,transparent 26%,transparent 58%,rgba(0,0,0,.5));pointer-events:none}
+.glyph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 90;font-size:clamp(90px,11vw,190px);line-height:1;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.card:hover .glyph{transform:scale(1.07) rotate(-3deg)}
+.tags{position:absolute;top:14px;left:14px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.tags span{background:#fffff9;color:var(--ink);border-radius:4px;padding:4px 7px;font-size:11px}
+.card h3{position:absolute;left:20px;bottom:20px;z-index:2;font-size:clamp(20px,1.6vw,26px);color:#fff}
+.card .arrow{position:absolute;right:20px;bottom:20px;z-index:2;width:30px;height:30px;border-radius:4px;background:#fffff9;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.card:hover .arrow{transform:rotate(-45deg)}
+
+/* "More info" product cards */
+.card.info{background:#e9ecef}
+.more{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:12px;background:#fffff9;border-radius:999px;padding:6px 6px 6px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 20px -8px rgba(10,17,5,.25);transition:transform .5s var(--ease)}
+.more:hover{transform:translateY(-2px)}
+.more .plus{width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:18px;line-height:1;transition:transform .6s var(--ease)}
+.info.open .plus{transform:rotate(45deg)}
+.more .rl{display:inline-block;height:1.3em;overflow:hidden;line-height:1.3}
+.more .rl>span{display:flex;flex-direction:column;transition:transform .6s var(--ease)}
+.info.open .more .rl>span{transform:translateY(-50%)}
+.info-panel{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:#fffff9;border-radius:10px;padding:22px 22px 76px;transform:translateY(calc(100% + 12px));transition:transform .8s var(--ease)}
+.info.open .info-panel{transform:none}
+.info-panel h4{font-size:24px}
+.info-panel p{margin-top:8px;font-size:15px;color:var(--grey);line-height:1.45}
+
+@media (max-width: 1100px){ :root{--gap:14px} }
+@media (max-width: 720px){
+  :root{--gap:10px}
+  .nav{top:16px}
+  .menu-social{grid-template-columns:1fr}
+  .lang{display:none}
+  .tags span{font-size:9px;padding:3px 5px}
+  .card h3{left:12px;bottom:12px}
+  .card .arrow{right:12px;bottom:12px;width:24px;height:24px}
+  .more{font-size:12px;bottom:12px;padding-left:12px}
+}
+</style>
+<script>
+  document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'motion');
+</script>
+<noscript><style>.loader{display:none}</style></noscript>
+</head>
+<body>
+<h1 class="sr-only">Work: cases and projects</h1>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-line">
+    <span class="m serif hey"><span>Hey,</span></span>
+    <span class="m serif hey"><span>we're</span></span>
+    <span class="m"><span class="wordmark loader-logo"><svg viewBox="0 0 40 22"><path d="M3 21 11.5 1h6.5L9.5 21zM15 21 23.5 1H30l-8.5 20zM27 21l8.5-20H40l-8.5 20z"/></svg>formwork</span></span>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<header class="nav" id="nav">
+  <div class="nav-top">
+    <a class="nav-logo" href="index.html" aria-label="Formwork home">
+      <svg class="logo-mark" viewBox="0 0 40 22" aria-hidden="true"><path fill="#0a1105" d="M3 21 11.5 1h6.5L9.5 21zM15 21 23.5 1H30l-8.5 20zM27 21l8.5-20H40l-8.5 20z"/></svg>
+      <span class="logo-word wordmark">formwork</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang label"><b>EN</b><span>NL</span></div>
+      <button class="nav-btn label" id="menuBtn" aria-expanded="false" aria-controls="navBody">
+        <span class="roll"><span class="roll-in"><span>Menu</span><span>Close</span></span></span>
+        <span class="dots"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-body" id="navBody" aria-hidden="true">
+    <nav class="menu-links display">
+      <a href="index.html#services"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m1/300/220" alt=""></span>Services</a>
+      <a href="work.html" aria-current="page"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m2/300/220" alt=""></span>Work</a>
+      <a href="index.html#about"><span class="thumb"><img decoding="async" src="https://picsum.photos/seed/fw-m3/300/220" alt=""></span>About us</a>
+    </nav>
+    <div class="menu-sub display">
+      <a href="#">Journal</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="menu-social label">
+      <a href="#">Instagram <span>↗</span></a>
+      <a href="#">Behance <span>↗</span></a>
+      <a href="#">LinkedIn <span>↗</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- Infinite, wheel/drag-driven work grid -->
+<main class="grid" id="grid" tabindex="0" aria-label="Projects. Scroll, drag or use the arrow keys to browse."></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!window.gsap;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const wrap = (min, max, v) => { const r = max - min; return ((((v - min) % r) + r) % r) + min; };
+  let paused = true; // grid input is paused until the intro has played
+
+  /* ======================================================================
+     PROJECT DATA — replace with your own cases
+     ====================================================================== */
+  const ARROW = '<svg width="13" viewBox="0 0 14 14" fill="none" stroke="#0a1105" stroke-width="1.8"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5"/></svg>';
+  const CASES = [
+    { t: 'Harbor & Co',    tags: ['UX', 'UI', 'Strategy', 'Branding'], img: 'fw-c1' },
+    { t: 'Velvet Clinic',  tags: ['UX', 'UI'], img: 'fw-c2' },
+    { t: 'Paragon',        tags: ['UI', 'UX', 'Marketing'], bg: '#0f2a24', glyph: 'P', gc: '#20e3f0' },
+    { info: true, t: 'Refill bottle', d: 'Product shots and a launch page for a refillable bottle range.', img: 'fw-i1' },
+    { t: 'Saltline Foods', tags: ['UX', 'UI'], img: 'fw-c4' },
+    { t: 'Goldmark',       tags: ['UX', 'UI'], img: 'fw-c5' },
+    { t: 'Greenhold',      tags: ['Branding', 'UI'], img: 'fw-c6' },
+    { t: 'Ember',          tags: ['Branding'], bg: '#f4473f', glyph: '◆', gc: '#3a0d10' },
+    { t: 'Aerial Labs',    tags: ['Branding', 'Strategy', 'UI'], img: 'fw-c7' },
+    { t: 'Northpeak',      tags: ['UI', 'UX', 'Marketing'], img: 'fw-c8' },
+    { info: true, t: 'Desk lamp', d: 'A product story told in three scrolling chapters.', img: 'fw-i2' },
+    { t: 'Citywide',       tags: ['Campaign'], bg: '#e7b6f5', glyph: 'C/W', gc: '#24211d' },
+    { t: 'Fieldnote',      tags: ['UX', 'Branding'], img: 'fw-c9' },
+    { t: 'Tidewell',       tags: ['UX', 'UI'], img: 'fw-c10' },
+    { t: 'Kestrel',        tags: ['Strategy', 'UI'], img: 'fw-c11' },
+    { info: true, t: 'Lounge chair', d: 'Configurator and visuals for a modular chair.', img: 'fw-i3' }
+  ];
+  const cardHTML = c => {
+    const media = c.glyph
+      ? `<div class="glyph" style="background:${c.bg};color:${c.gc}">${c.glyph}</div>`
+      : `<div class="ph"><img decoding="async" src="https://picsum.photos/seed/${c.img}/600/880" alt="" draggable="false"></div>`;
+    if (c.info) return `<div class="card info">${media}
+        <button class="more" type="button" aria-expanded="false"><span class="rl"><span><span>More info</span><span>Close</span></span></span><span class="plus">+</span></button>
+        <div class="info-panel"><h4 class="display">${c.t}</h4><p>${c.d}</p></div></div>`;
+    return `<a class="card" href="#" aria-label="${c.t}">${media}
+        <div class="tags label">${c.tags.map(x => `<span>${x}</span>`).join('')}</div>
+        <h3 class="display">${c.t}</h3><span class="arrow">${ARROW}</span></a>`;
+  };
+
+  /* ======================================================================
+     GRID — each column wraps endlessly and follows the scroll at its own speed
+     ====================================================================== */
+  const grid = $('#grid');
+  const SPEED = [1, 1.12, 1.26, 1.42];
+  const OFFSET = [-0.75, -0.3, 0.49, 0.97];   // staggered column starts (in card heights)
+  let cols = [], layout = [], nCols = 0;
+  let target = 0, current = [], dirty = true, lastT = 0;
+
+  const colCount = () => innerWidth <= 720 ? 2 : innerWidth <= 1100 ? 3 : 4;
+
+  function build() {
+    nCols = colCount();
+    grid.style.setProperty('--cols', nCols);
+    grid.innerHTML = '';
+    cols = Array.from({ length: nCols }, () => { const c = document.createElement('div'); c.className = 'col'; grid.appendChild(c); return c; });
+    CASES.forEach((c, i) => {
+      const el = document.createElement('div');
+      el.className = 'case';
+      el.innerHTML = `<div class="case-in">${cardHTML(c)}</div>`;
+      cols[i % nCols].appendChild(el);
+    });
+    current = cols.map((_, i) => target * SPEED[i % 4]);
+    measure();
+  }
+  function measure() {
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
+    layout = cols.map(col => {
+      let items = $$('.case', col);
+      const h = items[0].offsetHeight, pitch = h + gap;
+      // clone until a column is always taller than the viewport plus one card
+      const originals = items.filter(x => !x.dataset.clone);
+      let k = 0;
+      while (items.length * pitch < innerHeight + pitch * 2) {
+        const cl = originals[k++ % originals.length].cloneNode(true);
+        cl.dataset.clone = '1'; cl.setAttribute('aria-hidden', 'true');
+        $$('a,button', cl).forEach(x => x.tabIndex = -1);
+        col.appendChild(cl); items.push(cl);
+      }
+      return { items, pitch, total: pitch * items.length };
+    });
+    dirty = true;
+  }
+  // Time-based easing: identical glide at 60, 120 or 144 Hz, and no jump after a dropped frame.
+  function render(now) {
+    const dt = Math.min((now - (lastT || now)) / 1000, 1 / 20); lastT = now;
+    const k = 1 - Math.exp(-dt * (reduce ? 14 : 4.4));
+    let moving = dirty;
+    for (let ci = 0; ci < layout.length; ci++) {
+      const diff = target * SPEED[ci % 4] - current[ci];
+      if (Math.abs(diff) > 0.01) { current[ci] += diff * k; moving = true; }
+    }
+    if (moving) {
+      dirty = false;
+      layout.forEach((L, ci) => {
+        const base = OFFSET[ci % 4] * L.pitch - current[ci];
+        for (let i = 0; i < L.items.length; i++) {
+          const y = wrap(-L.pitch, L.total - L.pitch, base + i * L.pitch);
+          L.items[i].style.transform = `translate3d(0,${y.toFixed(2)}px,0)`;
+        }
+      });
+    }
+    requestAnimationFrame(render);
+  }
+  build();
+  requestAnimationFrame(render);
+  let rz;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { colCount() !== nCols ? build() : measure(); }, 120); });
+
+  /* ---------- input: wheel, drag (mouse + touch), keyboard ---------- */
+  addEventListener('wheel', e => {
+    if (paused) return;
+    e.preventDefault();
+    // normalise mouse wheels (big 100px notches) and trackpads (many tiny deltas)
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+    const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX * .5) * unit;
+    target += Math.max(-140, Math.min(140, d)) * 0.9;
+  }, { passive: false });
+
+  // drag with time-based velocity for a natural throw on release
+  let dragging = false, lastY = 0, lastMoveT = 0, vel = 0, moved = 0;
+  grid.addEventListener('pointerdown', e => {
+    if (paused || e.button > 0 || e.target.closest('.more')) return;
+    dragging = true; lastY = e.clientY; lastMoveT = performance.now(); vel = 0; moved = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(), dt = Math.max(1, now - lastMoveT);
+    const dy = e.clientY - lastY; lastY = e.clientY; lastMoveT = now;
+    moved += Math.abs(dy);
+    if (moved > 6) grid.classList.add('dragging');
+    target -= dy * 1.15;
+    vel = vel * .7 + (dy / dt) * .3;           // px per ms, smoothed
+  });
+  const endDrag = () => {
+    if (!dragging) return; dragging = false;
+    if (performance.now() - lastMoveT < 90) target -= Math.max(-4, Math.min(4, vel)) * 260;
+    setTimeout(() => grid.classList.remove('dragging'), 0);
+  };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  grid.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+
+  addEventListener('keydown', e => {
+    if (paused) return;
+    const step = { ArrowDown: 220, ArrowUp: -220, PageDown: innerHeight * .8, PageUp: -innerHeight * .8, ' ': innerHeight * .8 }[e.key];
+    if (step !== undefined) { e.preventDefault(); target += e.shiftKey && e.key === ' ' ? -step : step; }
+  });
+
+  /* ---------- "More info" product cards ---------- */
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('.more'); if (!btn) return;
+    const card = btn.closest('.info');
+    const open = card.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  grid.addEventListener('click', e => { if (e.target.closest('a.card[href="#"]')) e.preventDefault(); });
+
+  /* ======================================================================
+     MENU — the nav pill morphs (width springs out, then height)
+     ====================================================================== */
+  const nav = $('#nav'), navBody = $('#navBody'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
+  const rollIn = $('.roll-in'), mark = $('.logo-mark'), word = $('.logo-word'), lang = $('.lang');
+  const menuItems = $$('.menu-links a, .menu-sub a, .menu-social a', navBody);
+  let isOpen = false, menuTl = null, closedW = 0, wasPaused = false;
+  const openW = () => Math.min(760, innerWidth - 32);
+  const openH = () => 64 + navBody.offsetHeight;
+
+  function openMenu() {
+    if (isOpen) return; isOpen = true; wasPaused = paused; paused = true;
+    nav.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); navBody.setAttribute('aria-hidden', 'false');
+    if (!hasGsap || reduce) {
+      nav.style.width = openW() + 'px'; nav.style.height = openH() + 'px';
+      scrim.style.visibility = 'visible'; scrim.style.opacity = 1;
+      mark.style.opacity = 0; word.style.opacity = 1; lang.style.opacity = 1; rollIn.style.transform = 'translateY(-50%)';
+      return;
+    }
+    closedW = closedW || nav.offsetWidth;
+    menuTl && menuTl.kill();
+    menuTl = gsap.timeline({ defaults: { overwrite: 'auto' } })
+      .set(nav, { width: nav.offsetWidth, height: nav.offsetHeight })
+      .set(scrim, { visibility: 'visible' })
+      .to(scrim, { opacity: 1, duration: .6, ease: 'power2.out' }, 0)
+      .to(nav, { width: openW(), duration: .75, ease: 'back.out(1.25)' }, 0)
+      .to(mark, { opacity: 0, x: -12, duration: .25, ease: 'power2.in' }, 0)
+      .fromTo(word, { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: .55, ease: 'expo.out' }, .12)
+      .to(rollIn, { yPercent: -50, duration: .6, ease: 'expo.inOut' }, 0)
+      .fromTo(lang, { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .5, ease: 'expo.out' }, .3)
+      .to(nav, { height: openH(), duration: .95, ease: 'back.out(1.15)', borderRadius: 12 }, .2)
+      .fromTo(menuItems, { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, stagger: .045, ease: 'expo.out' }, .38)
+      .fromTo($$('.menu-links a', navBody), { '--line': 0 }, { '--line': 1, duration: 1, stagger: .06, ease: 'expo.inOut' }, .4);
+  }
+  function closeMenu() {
+    if (!isOpen) return; isOpen = false;
+    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); navBody.setAttribute('aria-hidden', 'true');
+    const done = () => { paused = wasPaused; };
+    if (!hasGsap || reduce) {
+      nav.style.width = ''; nav.style.height = ''; scrim.style.opacity = 0; scrim.style.visibility = 'hidden';
+      mark.style.opacity = 1; word.style.opacity = 0; lang.style.opacity = 0; rollIn.style.transform = '';
+      done(); return;
+    }
+    menuTl && menuTl.kill();
+    menuTl = gsap.timeline({ defaults: { overwrite: 'auto' }, onComplete: () => { gsap.set(nav, { clearProps: 'width,height,borderRadius' }); gsap.set(scrim, { visibility: 'hidden' }); done(); } })
+      .to(menuItems, { opacity: 0, yPercent: -20, duration: .3, stagger: .015, ease: 'power2.in' }, 0)
+      .to(nav, { height: 64, duration: .6, ease: 'expo.inOut', borderRadius: 10 }, .1)
+      .to(lang, { opacity: 0, duration: .25 }, .3)
+      .to(nav, { width: closedW, duration: .6, ease: 'expo.inOut' }, .45)
+      .to(word, { opacity: 0, x: 14, duration: .3, ease: 'power2.in' }, .45)
+      .to(mark, { opacity: 1, x: 0, duration: .5, ease: 'expo.out' }, .75)
+      .to(rollIn, { yPercent: 0, duration: .6, ease: 'expo.inOut' }, .3)
+      .to(scrim, { opacity: 0, duration: .6 }, .35);
+  }
+  menuBtn.addEventListener('click', () => isOpen ? closeMenu() : openMenu());
+  scrim.addEventListener('click', closeMenu);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  addEventListener('resize', () => { if (isOpen) { nav.style.width = openW() + 'px'; nav.style.height = openH() + 'px'; } });
+
+  /* ======================================================================
+     PAGE TRANSITION — dark curtain rises, then navigate
+     ====================================================================== */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || /^(mailto:|tel:|https?:)/.test(href)) return;
+    e.preventDefault();
+    if (!hasGsap || reduce) { location.href = href; return; }
+    const c = document.createElement('div'); c.className = 'curtain'; document.body.appendChild(c);
+    gsap.timeline({ onComplete: () => { location.href = href; } })
+      .to(c, { y: 0, yPercent: 0, duration: .85, ease: 'expo.inOut' })
+      .to(c, { borderRadius: 0, duration: .5, ease: 'power2.out' }, .35);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) $$('.curtain').forEach(c => c.remove()); });
+
+  /* ======================================================================
+     INTRO — loader, then cards rise in column by column
+     ====================================================================== */
+  const loader = $('#loader');
+  let visited = false;
+  try { visited = sessionStorage.getItem('fw-visited') === '1'; sessionStorage.setItem('fw-visited', '1'); } catch (e) {}
+
+  if (reduce || !hasGsap) { loader.remove(); paused = false; grid.focus({ preventScroll: true }); return; }
+
+  // cards start hidden; reveal order = column first, then row
+  const ins = layout.flatMap((L, ci) => L.items.map((it, ri) => { const el = $('.case-in', it); el.dataset.o = ci * .1 + ri * .06; return el; }));
+  gsap.set(ins, { opacity: 0, y: 90, scale: .92 });
+  gsap.set(nav, { y: -110, xPercent: -50, x: 0 }); nav.style.translate = 'none';
+
+  const words = $$('.loader .m > span'), logo = $('.loader-logo');
+  const tl = gsap.timeline({ delay: .15 });
+  if (visited) {
+    $$('.loader .hey').forEach(h => h.remove());
+    tl.from(words, { yPercent: 110, duration: .7, ease: 'expo.out' })
+      .to(words, { yPercent: -110, duration: .5, ease: 'power3.in' }, '+=.15');
+  } else {
+    tl.from(words, { yPercent: 110, duration: .9, stagger: .12, ease: 'expo.out' })
+      .to(logo, { color: '#ef7631', duration: .01 }, '+=.3')
+      .to(logo, { color: '#f99bf7', duration: .01 }, '+=.3')
+      .to(logo, { color: '#fdfdf7', duration: .01 }, '+=.3')
+      .to(words, { yPercent: -110, duration: .6, stagger: .06, ease: 'power3.in' }, '+=.25');
+  }
+  tl.to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=.15')
+    .to(loader, { borderBottomLeftRadius: 48, borderBottomRightRadius: 48, duration: .5, ease: 'power2.out' }, '<')
+    .add(() => { loader.remove(); paused = false; grid.focus({ preventScroll: true }); })
+    .addLabel('cards', '-=.7')
+    .to(nav, { y: 0, duration: 1.1, ease: 'expo.out' }, 'cards+=.2');
+  // each card rises on its own offset: column first, then row
+  ins.forEach(el => tl.to(el, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: 'expo.out' }, 'cards+=' + el.dataset.o));
+})();
+</script>
+</body>
+</html>
